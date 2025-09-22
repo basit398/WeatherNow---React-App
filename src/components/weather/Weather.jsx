@@ -7,11 +7,13 @@ const Weather = () => {
   const [loading, setLoading] = useState(false);
   const [weatherData, setWeatherData] = useState(null);
 
+  // Use Vite env variable
+  const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
 
   async function fetchWeatherData(param) {
     setLoading(true);
     try {
-      const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${param}&appid=d284656027f40ada6a9b80d610cdb293`)
+      const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${param}&appid=${API_KEY}`)
 
       const data = await response.json();
       console.log(data, 'data');
@@ -21,7 +23,6 @@ const Weather = () => {
         setLoading(false);
       }
     }
-
 
     catch (e) {
       setLoading(false);

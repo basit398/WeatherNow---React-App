@@ -5,7 +5,6 @@ const Search = ({ search, setSearch,handleSearch }) => {
         <div className='search-engine'>
             <input
                 type="text"
-                
                 placeholder='Enter City Name'
                 name='Search'
                 value={search}
